@@ -38,10 +38,11 @@ export default function Review({ session, setSession, apiOk, showFurigana, onBac
       setSaved({ path: fileName, method: 'downloaded' })
       setError(`Couldn't write to the answers folder (${e.message}), so it was downloaded instead.`)
     }
+    // The answers now live in the file, so the browser draft isn't needed anymore.
+    progressStore.clear(name)
   }
 
   const startOver = () => {
-    progressStore.clear(name)
     setSession((s) => ({ ...s, answers: {}, hintsUsed: {}, idx: 0 }))
     onBack()
   }
@@ -49,7 +50,9 @@ export default function Review({ session, setSession, apiOk, showFurigana, onBac
   return (
     <div className="page">
       <header className="topbar">
-        <button className="link" onClick={onBack}>← Back to questions</button>
+        {saved
+          ? <button className="link" onClick={onHome}>← Sets</button>
+          : <button className="link" onClick={onBack}>← Back to questions</button>}
         <div className="topbar-title">Review: {set.title}</div>
         <div className="topbar-right"><button className="link" onClick={onHome}>Sets</button></div>
       </header>
@@ -69,9 +72,10 @@ export default function Review({ session, setSession, apiOk, showFurigana, onBac
               <p className="muted small">Your previous attempt was moved to <code>{saved.archivedTo}</code>.</p>
             )}
             <p className="muted small">When it's done, open <b>Feedback</b> for this set on the home screen.</p>
+            <p className="muted small">Your draft in this browser was cleared, so opening this set again starts fresh.</p>
             <div className="row gap">
               <button className="btn" onClick={onHome}>Back to sets</button>
-              <button className="btn" onClick={startOver}>Clear answers & retry</button>
+              <button className="btn" onClick={startOver}>Answer this set again</button>
             </div>
           </div>
         ) : (

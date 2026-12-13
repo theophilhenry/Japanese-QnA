@@ -23,11 +23,16 @@ export default function App() {
   }
   useEffect(() => { refreshSets() }, [])
 
-  // keep in-progress answers in localStorage
+  // Keep an unsubmitted draft in localStorage. An empty draft isn't stored,
+  // so "Continue" only shows when there's real unsubmitted work.
   useEffect(() => {
-    if (session) progressStore.save(session.name, {
+    if (!session) return
+    const hasWork = Object.values(session.answers).some((a) => (a ?? '').trim()) ||
+      Object.values(session.hintsUsed).some((n) => n > 0)
+    if (hasWork) progressStore.save(session.name, {
       answers: session.answers, hintsUsed: session.hintsUsed, idx: session.idx,
     })
+    else progressStore.clear(session.name)
   }, [session])
 
   const startSet = (name, raw) => {
