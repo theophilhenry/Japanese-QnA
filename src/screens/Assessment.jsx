@@ -7,9 +7,28 @@ const VERDICTS = {
   partial: { label: 'Partly correct', cls: 'warn' },
   incorrect: { label: 'Incorrect', cls: 'bad' },
   unanswered: { label: 'No answer', cls: 'none' },
+  pending: { label: 'Not graded yet', cls: 'none' },
 }
 
-export default function Assessment({ data, showFurigana, furiToggle, onHome }) {
+/** Show a submitted answer file (no grading yet) with the same layout as feedback. */
+export function answersAsAssessment(ans) {
+  return {
+    kind: 'answers',
+    set_name: ans.set_name,
+    title: ans.title,
+    submitted_at: ans.submitted_at,
+    results: (ans.answers ?? []).map((a) => ({
+      id: a.id,
+      question: a.question,
+      user_answer: a.user_answer,
+      hints_used: a.hints_used,
+      verdict: a.user_answer ? 'pending' : 'unanswered',
+    })),
+  }
+}
+
+export default function Assessment({ data, showFurigana, furiToggle, onBack, backLabel = '← Sets', isCurrent = true }) {
+  const answersOnly = data.kind === 'answers'
   const results = data.results ?? []
   const counts = results.reduce((acc, r) => ({ ...acc, [r.verdict]: (acc[r.verdict] ?? 0) + 1 }), {})
   const score = data.score ?? {}
@@ -17,8 +36,8 @@ export default function Assessment({ data, showFurigana, furiToggle, onHome }) {
   return (
     <div className="page">
       <header className="topbar">
-        <button className="link" onClick={onHome}>← Sets</button>
-        <div className="topbar-title">Feedback: {data.title ?? data.set_name}</div>
+        <button className="link" onClick={onBack}>{backLabel}</button>
+        <div className="topbar-title">{answersOnly ? 'Answers' : 'Feedback'}: {data.title ?? data.set_name}</div>
         <div className="topbar-right">{furiToggle}</div>
       </header>
 
@@ -41,15 +60,24 @@ export default function Assessment({ data, showFurigana, furiToggle, onHome }) {
               <ul>{data.focus_next.map((f, i) => <li key={i} lang="ja"><Rich text={f} showFurigana={showFurigana} /></li>)}</ul>
             </div>
           )}
-          {data.set_name && (
+          {answersOnly && (
+            <p className="muted small">
+              Submitted {data.submitted_at ? new Date(data.submitted_at).toLocaleString() : ''}.
+              {isCurrent ? ' Not graded yet. Ask your agent:' : ' This attempt was never graded.'}
+            </p>
+          )}
+          {answersOnly && isCurrent && data.set_name && (
+            <CopyPrompt compact text={`Read AGENT-ASSESSMENT-README.md and assess "${data.set_name}".`} />
+          )}
+          {!answersOnly && isCurrent && data.set_name && (
             <>
               <p className="muted small" style={{ marginBottom: 0 }}>Want a new set for your weak spots? Ask your agent:</p>
               <CopyPrompt compact text={`Read AGENT-QUESTION-MAKER.md and make a follow-up set from the "Practice next" list in answers/${data.set_name}_assessment.json.`} />
             </>
           )}
-          <p className="muted small">
-            Assessed {data.assessed_at ? new Date(data.assessed_at).toLocaleString() : ''}{data.assessed_by ? ` by ${data.assessed_by}` : ''}
-          </p>
+          {!answersOnly && <p className="muted small">
+            {!isCurrent && 'Older attempt · '}Assessed {data.assessed_at ? new Date(data.assessed_at).toLocaleString() : ''}{data.assessed_by ? ` by ${data.assessed_by}` : ''}
+          </p>}
         </div>
 
         <ol className="review-list">
@@ -64,7 +92,7 @@ export default function Assessment({ data, showFurigana, furiToggle, onHome }) {
                 {r.question && (
                   <div className="review-q" lang="ja">
                     <Rich text={r.question} showFurigana={showFurigana}
-                      blank={<span className="blank small filled">{r.model_answer ? <Rich text={r.model_answer} showFurigana={showFurigana} /> : '？'}</span>} />
+                      blank={<span className="blank small filled">{r.model_answer ? <Rich text={r.model_answer} showFurigana={showFurigana} /> : (answersOnly && r.user_answer) || '？'}</span>} />
                   </div>
                 )}
                 <div className="answers-grid" lang="ja">

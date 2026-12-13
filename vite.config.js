@@ -34,6 +34,49 @@ function archivePrevious(name) {
   return rel(dir)
 }
 
+const historyDir = (name) => path.join(ANSWERS_DIR, 'history', name)
+
+/** Summary of one attempt (answer file + optional assessment). */
+function attemptInfo(id, answerFile, assessmentFile, current) {
+  const answer = readJson(answerFile)
+  const assessment = fs.existsSync(assessmentFile) ? readJson(assessmentFile) : null
+  return {
+    id,
+    current,
+    submitted_at: answer?.submitted_at ?? null,
+    answered: answer?.answered ?? null,
+    total: answer?.total ?? null,
+    hasAnswer: !!answer,
+    hasAssessment: !!assessment,
+    score: assessment?.score ?? null,
+    assessed_at: assessment?.assessed_at ?? null,
+  }
+}
+
+/** Current attempt + archived attempts in answers/history/<name>/, newest first. */
+function listAttempts(name) {
+  const out = []
+  const cur = path.join(ANSWERS_DIR, `${name}_answer.json`)
+  const curA = path.join(ANSWERS_DIR, `${name}_assessment.json`)
+  if (fs.existsSync(cur) || fs.existsSync(curA)) out.push(attemptInfo('current', cur, curA, true))
+  const dir = historyDir(name)
+  if (fs.existsSync(dir)) {
+    const ids = new Set(fs.readdirSync(dir)
+      .map((f) => f.match(/^(.+)_(answer|assessment)\.json$/)?.[1]).filter(Boolean))
+    for (const id of [...ids].sort().reverse()) {
+      out.push(attemptInfo(id, path.join(dir, `${id}_answer.json`), path.join(dir, `${id}_assessment.json`), false))
+    }
+  }
+  return out
+}
+
+/** File path for one attempt's answer/assessment. */
+function attemptFile(name, id, kind) {
+  const suffix = kind === 'assessment' ? '_assessment.json' : '_answer.json'
+  if (id === 'current') return path.join(ANSWERS_DIR, `${name}${suffix}`)
+  return path.join(historyDir(name), `${id}${suffix}`)
+}
+
 const send = (res, status, body) => {
   res.statusCode = status
   res.setHeader('Content-Type', 'application/json; charset=utf-8')
@@ -74,6 +117,7 @@ function localFilesApi() {
               valid: !!data,
               hasAnswer: fs.existsSync(path.join(ANSWERS_DIR, `${name}_answer.json`)),
               hasAssessment: fs.existsSync(path.join(ANSWERS_DIR, `${name}_assessment.json`)),
+              attemptCount: listAttempts(name).length,
             }
           })
           return send(res, 200, sets)
@@ -83,6 +127,42 @@ function localFilesApi() {
         if (parts[0] === 'sets' && parts.length === 2 && req.method === 'GET') {
           const name = safeName(parts[1].replace(/\.json$/, ''))
           const data = name && readJson(path.join(QUESTIONS_DIR, `${name}.json`))
+          return data ? send(res, 200, data) : send(res, 404, { error: 'not found' })
+        }
+
+        // DELETE /api/sets/:name -> removes the set, its answers, assessment and history
+        if (parts[0] === 'sets' && parts.length === 2 && req.method === 'DELETE') {
+          const name = safeName(parts[1].replace(/\.json$/, ''))
+          if (!name) return send(res, 400, { error: 'bad name' })
+          const removed = []
+          const files = [
+            path.join(QUESTIONS_DIR, `${name}.json`),
+            path.join(ANSWERS_DIR, `${name}_answer.json`),
+            path.join(ANSWERS_DIR, `${name}_assessment.json`),
+          ]
+          try {
+            for (const f of files) if (fs.existsSync(f)) { fs.rmSync(f); removed.push(rel(f)) }
+            const dir = historyDir(name)
+            if (fs.existsSync(dir)) { fs.rmSync(dir, { recursive: true }); removed.push(rel(dir) + '/') }
+            return send(res, 200, { ok: true, removed })
+          } catch (e) {
+            return send(res, 500, { error: String(e), removed })
+          }
+        }
+
+        // GET /api/history/:name -> list of attempts
+        if (parts[0] === 'history' && parts.length === 2 && req.method === 'GET') {
+          const name = safeName(parts[1])
+          return name ? send(res, 200, listAttempts(name)) : send(res, 400, { error: 'bad name' })
+        }
+
+        // GET /api/history/:name/:id/(answer|assessment)
+        if (parts[0] === 'history' && parts.length === 4 && req.method === 'GET') {
+          const name = safeName(parts[1])
+          const id = safeName(parts[2])
+          const kind = parts[3]
+          if (!name || !id || !['answer', 'assessment'].includes(kind)) return send(res, 400, { error: 'bad request' })
+          const data = readJson(attemptFile(name, id, kind))
           return data ? send(res, 200, data) : send(res, 404, { error: 'not found' })
         }
 

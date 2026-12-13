@@ -134,6 +134,12 @@ export const api = {
     const r = await fetch(path)
     return r.ok ? r.json() : null
   },
+  async deleteSet(name) {
+    const r = await fetch(`/api/sets/${encodeURIComponent(name)}`, { method: 'DELETE' })
+    const body = await r.json()
+    if (!r.ok) throw new Error(body.error || 'Delete failed')
+    return body
+  },
   async saveAnswers(name, data) {
     const r = await fetch(`/api/answers/${encodeURIComponent(name)}`, {
       method: 'POST',

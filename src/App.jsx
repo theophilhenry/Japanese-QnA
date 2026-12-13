@@ -2,15 +2,22 @@ import { useEffect, useRef, useState } from 'react'
 import { api, normalizeSet, progressStore, readJsonFile, setNameFromFile } from './lib/questionSet.js'
 import Quiz from './screens/Quiz.jsx'
 import Review from './screens/Review.jsx'
-import Assessment from './screens/Assessment.jsx'
+import Assessment, { answersAsAssessment } from './screens/Assessment.jsx'
+import History from './screens/History.jsx'
 import CopyPrompt from './lib/CopyPrompt.jsx'
+import RowMenu from './lib/RowMenu.jsx'
+import ConfirmDialog from './lib/ConfirmDialog.jsx'
 
 export default function App() {
   const [apiOk, setApiOk] = useState(false)
   const [sets, setSets] = useState([])
-  const [screen, setScreen] = useState('home') // home | quiz | review | assessment
+  const [screen, setScreen] = useState('home') // home | quiz | review | assessment | history
   const [session, setSession] = useState(null) // { name, set, answers, hintsUsed, idx }
   const [assessment, setAssessment] = useState(null)
+  const [assessCtx, setAssessCtx] = useState({ from: 'home', isCurrent: true })
+  const [historySet, setHistorySet] = useState(null) // { name, title }
+  const [toDelete, setToDelete] = useState(null) // set waiting for delete confirmation
+  const [deleting, setDeleting] = useState(false)
   const [showFurigana, setShowFurigana] = useState(true)
   const [error, setError] = useState('')
   const uploadRef = useRef(null)
@@ -57,7 +64,33 @@ export default function App() {
 
   const openAssessment = async (s) => {
     const data = await api.get(`/api/assessments/${encodeURIComponent(s.name)}`)
-    if (data) { setAssessment(data); setScreen('assessment') }
+    if (data) { setAssessment(data); setAssessCtx({ from: 'home', isCurrent: true }); setScreen('assessment') }
+  }
+
+  const openHistory = (s) => { setHistorySet({ name: s.name, title: s.title }); setScreen('history') }
+
+  const openAttempt = async (attempt, kind) => {
+    const url = `/api/history/${encodeURIComponent(historySet.name)}/${encodeURIComponent(attempt.id)}/${kind}`
+    const data = await api.get(url)
+    if (!data) return
+    setAssessment(kind === 'answer' ? answersAsAssessment(data) : data)
+    setAssessCtx({ from: 'history', isCurrent: attempt.current })
+    setScreen('assessment')
+  }
+
+  const confirmDelete = async () => {
+    const s = toDelete
+    setDeleting(true)
+    try {
+      await api.deleteSet(s.name)
+      progressStore.clear(s.name)
+      setError('')
+    } catch (e) {
+      setError(`Couldn't delete ${s.file}: ${e.message}`)
+    }
+    setDeleting(false)
+    setToDelete(null)
+    refreshSets()
   }
 
   const onUpload = async (e) => {
@@ -75,6 +108,7 @@ export default function App() {
       const data = await readJsonFile(file)
       if (!Array.isArray(data.results)) throw new Error('Assessment JSON needs a "results" array.')
       setAssessment(data)
+      setAssessCtx({ from: 'home', isCurrent: true })
       setScreen('assessment')
     } catch (err) { setError(err.message) }
   }
@@ -95,8 +129,16 @@ export default function App() {
     return <Review session={session} setSession={setSession} apiOk={apiOk} showFurigana={showFurigana}
       onBack={() => setScreen('quiz')} onHome={goHome} />
 
-  if (screen === 'assessment' && assessment)
-    return <Assessment data={assessment} showFurigana={showFurigana} furiToggle={furiToggle} onHome={goHome} />
+  if (screen === 'history' && historySet)
+    return <History set={historySet} onOpen={openAttempt} onHome={goHome} />
+
+  if (screen === 'assessment' && assessment) {
+    const fromHistory = assessCtx.from === 'history'
+    return <Assessment data={assessment} showFurigana={showFurigana} furiToggle={furiToggle}
+      isCurrent={assessCtx.isCurrent}
+      onBack={fromHistory ? () => setScreen('history') : goHome}
+      backLabel={fromHistory ? '← History' : '← Sets'} />
+  }
 
   return (
     <div className="home">
@@ -105,12 +147,15 @@ export default function App() {
         <p className="muted">Answer grammar & vocab questions, then let an AI agent assess them.</p>
       </header>
 
-      <div className="home-actions">
-        <button className="btn primary" onClick={() => uploadRef.current?.click()}>Upload Question</button>
-        <button className="btn" onClick={() => uploadAssessRef.current?.click()}>Open Assessment</button>
-        <input ref={uploadRef} type="file" accept=".json,application/json" hidden onChange={onUpload} />
-        <input ref={uploadAssessRef} type="file" accept=".json,application/json" hidden onChange={onUploadAssessment} />
-      </div>
+      {/* Only needed without `npm run dev` (static build), where the app can't read the project folders. */}
+      {!apiOk && (
+        <div className="home-actions">
+          <button className="btn primary" onClick={() => uploadRef.current?.click()}>Upload Question</button>
+          <button className="btn" onClick={() => uploadAssessRef.current?.click()}>Open Assessment</button>
+          <input ref={uploadRef} type="file" accept=".json,application/json" hidden onChange={onUpload} />
+          <input ref={uploadAssessRef} type="file" accept=".json,application/json" hidden onChange={onUploadAssessment} />
+        </div>
+      )}
       {error && <div className="error">{error}</div>}
 
       <section className="card">
@@ -144,6 +189,15 @@ export default function App() {
                 <button className="btn small primary" disabled={!s.valid} onClick={() => openLocalSet(s)}>
                   {progressStore.load(s.name) ? 'Continue' : 'Start'}
                 </button>
+                <RowMenu items={[
+                  {
+                    label: 'History',
+                    hint: s.attemptCount ? `${s.attemptCount} attempt${s.attemptCount > 1 ? 's' : ''}` : 'none yet',
+                    disabled: !s.attemptCount,
+                    onClick: () => openHistory(s),
+                  },
+                  { label: 'Delete…', danger: true, onClick: () => setToDelete(s) },
+                ]} />
               </div>
             </li>
           ))}
@@ -176,13 +230,33 @@ export default function App() {
       <section className="card how">
         <h2>How it works</h2>
         <ol>
-          <li>Pick a set (or upload one). Type in romaji — it turns into kana as you type. <kbd>CAPS</kbd> gives katakana, <kbd>-</kbd> gives ー.</li>
+          <li>Pick a set. Type in romaji — it turns into kana as you type. <kbd>CAPS</kbd> gives katakana, <kbd>-</kbd> gives ー.</li>
           <li>Use hints if you're stuck, then submit everything. Answers go to <code>answers/&lt;set&gt;_answer.json</code>.</li>
           <li>Ask your AI agent: <i>“Read AGENT-ASSESSMENT-README.md and assess <b>&lt;set&gt;</b>.”</i></li>
           <li>Come back here and open <b>Feedback</b> to see the explanations.</li>
-          <li>Submitting a set again moves the old answers and feedback to <code>answers/history/</code> first, so nothing is lost.</li>
+          <li>Submitting a set again keeps the old answers and feedback. Open <b>⋮ → History</b> to see every attempt and how your score changed.</li>
         </ol>
       </section>
+
+      {toDelete && (
+        <ConfirmDialog
+          title={`Delete "${toDelete.title}"?`}
+          confirmLabel="Delete permanently"
+          busy={deleting}
+          onCancel={() => setToDelete(null)}
+          onConfirm={confirmDelete}
+        >
+          <p style={{ margin: 0 }}>This removes:</p>
+          <ul>
+            <li>the question file <code>questions/{toDelete.file}</code></li>
+            {toDelete.attemptCount > 0 && (
+              <li>all its answers and feedback: {toDelete.attemptCount} attempt{toDelete.attemptCount > 1 ? 's' : ''}, history included</li>
+            )}
+            {progressStore.load(toDelete.name) && <li>your unsubmitted draft</li>}
+          </ul>
+          <p className="muted small" style={{ margin: 0 }}>Files are deleted for good, not moved to the Recycle Bin.</p>
+        </ConfirmDialog>
+      )}
     </div>
   )
 }

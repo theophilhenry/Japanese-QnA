@@ -23,10 +23,11 @@ feedback like a teacher would: correct, acceptable, partly correct or incorrect,
 - **Furigana**: kanji show their reading on top, written as `{漢字|かんじ}` in JSON. You can toggle it on and off.
 - **Romaji → kana as you type** using [WanaKana](https://github.com/WaniKani/WanaKana). CAPS gives katakana, `-` gives ー.
 - **4-level hints** per question, from vague to almost the answer. The number you used is recorded.
-- **Load question sets** from the `questions/` folder, or from anywhere with the **Upload Question** button.
+- **Load question sets** straight from the `questions/` folder.
 - **Answers save straight into the project** (`answers/<set>_answer.json`) so an agent can find them.
 - **Feedback screen** that shows the agent's assessment: score, verdict per question, model answer, explanation and tips.
-- **History**: re-submitting a set moves the old answers and feedback to `answers/history/` instead of overwriting them.
+- **History**: every attempt is kept. See past answers, past feedback and a score-over-time chart for each set.
+- **Delete a set** (from the ⋮ menu) together with all its answers, feedback and history (asks for confirmation first).
 - **Progress auto-save**: unfinished answers are kept in the browser.
 - **Agent guides** for both making questions and grading them, plus a JSON validator.
 
@@ -64,7 +65,7 @@ Read AGENT-QUESTION-MAKER.md and make 10 N5 questions about て-form. Use Bunpro
 ```
 
 It writes `questions/<set-name>.json`. Press **Refresh** in the app and the set appears.
-You can also write sets by hand, or download someone else's and use **Upload Question**.
+You can also write sets by hand, or drop someone else's JSON into `questions/`.
 
 ### 2. Answer
 
@@ -92,7 +93,7 @@ It writes `answers/<set>_assessment.json` and gives you a short summary in chat.
 
 ### 5. Read the feedback
 
-Click **Feedback** next to the set. To practise your weak spots, copy the follow-up prompt shown there:
+Click **Feedback** next to the set. The **⋮** menu has **History**, which shows every attempt, with its answers, its feedback and how your score changed over time. To practise your weak spots, copy the follow-up prompt shown there:
 
 ```text
 Read AGENT-QUESTION-MAKER.md and make a follow-up set from the "Practice next" list in answers/<set-name>_assessment.json.
@@ -189,7 +190,8 @@ src/
 
 The static build (`npm run build`) works on any static host, but the browser can't access your folders there:
 
-- Load sets with **Upload Question** and feedback with **Open Assessment**.
+- **Upload Question** and **Open Assessment** buttons appear on the home page. Use them to load sets and feedback (they're hidden when you use `npm run dev`).
+- History and Delete aren't available.
 - **Submit** downloads `<set>_answer.json`. Move it into `answers/` before asking the agent to grade it.
 
 ## Privacy
