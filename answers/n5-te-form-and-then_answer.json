@@ -1,0 +1,202 @@
+{
+  "schema_version": 1,
+  "kind": "answers",
+  "set_name": "n5-te-form-and-then",
+  "question_file": "questions/n5-te-form-and-then.json",
+  "title": "N5 · ～て (verb て-form: \"and then\")",
+  "level": "N5",
+  "submitted_at": "2026-12-13T09:28:09.652Z",
+  "total": 10,
+  "answered": 10,
+  "answers": [
+    {
+      "id": "q1",
+      "question": "{朝|あさ}ごはんを[X]、{学校|がっこう}へ{行|い}きます。",
+      "translation": "I *eat* breakfast and then go to school.",
+      "instruction": "X = {食|た}べる (taberu) → て-form (\"…and then\")",
+      "answer_format": "hiragana",
+      "reference_answers": [
+        "たべて",
+        "食べて"
+      ],
+      "hints": [
+        "To link two actions in order (A, then B), put verb A in the て-form.",
+        "る-verbs (ichidan): drop る and add て.",
+        "{食|た}べる is a る-verb: {食|た}べ + て.",
+        "た・べ・＿"
+      ],
+      "user_answer": "たべて",
+      "hints_used": 0
+    },
+    {
+      "id": "q2",
+      "question": "{手|て}を[X]、パンを{食|た}べました。",
+      "translation": "I *washed* my hands and then ate bread.",
+      "instruction": "X = {洗|あら}う (arau) → て-form (\"…and then\")",
+      "answer_format": "hiragana",
+      "reference_answers": [
+        "あらって",
+        "洗って"
+      ],
+      "hints": [
+        "To link two actions in order (A, then B), put verb A in the て-form.",
+        "う-verbs ending in う, つ or る → って.",
+        "{洗|あら}う ends in う: {洗|あら} + って.",
+        "あら＿＿"
+      ],
+      "user_answer": "あらって",
+      "hints_used": 0
+    },
+    {
+      "id": "q3",
+      "question": "{新聞|しんぶん}を[X]、{会社|かいしゃ}へ{行|い}きます。",
+      "translation": "I *read* the newspaper and then go to work.",
+      "instruction": "X = {読|よ}む (yomu) → て-form (\"…and then\")",
+      "answer_format": "hiragana",
+      "reference_answers": [
+        "よんで",
+        "読んで"
+      ],
+      "hints": [
+        "To link two actions in order (A, then B), put verb A in the て-form.",
+        "う-verbs ending in む, ぶ or ぬ → んで (with で, not て).",
+        "{読|よ}む ends in む: {読|よ} + んで.",
+        "よ＿＿"
+      ],
+      "user_answer": "よんで",
+      "hints_used": 0
+    },
+    {
+      "id": "q4",
+      "question": "{駅|えき}まで[X]、{電車|でんしゃ}に{乗|の}りました。",
+      "translation": "I *walked* to the station and then got on the train.",
+      "instruction": "X = {歩|ある}く (aruku) → て-form (\"…and then\")",
+      "answer_format": "hiragana",
+      "reference_answers": [
+        "あるいて",
+        "歩いて"
+      ],
+      "hints": [
+        "To link two actions in order (A, then B), put verb A in the て-form.",
+        "う-verbs ending in く → いて.",
+        "{歩|ある}く ends in く: {歩|ある} + いて.",
+        "ある＿＿"
+      ],
+      "user_answer": "あるいて",
+      "hints_used": 0
+    },
+    {
+      "id": "q5",
+      "question": "{電気|でんき}を[X]、{寝|ね}ました。",
+      "translation": "I *turned off* the light and then went to sleep.",
+      "instruction": "X = {消|け}す (kesu) → て-form (\"…and then\")",
+      "answer_format": "hiragana",
+      "reference_answers": [
+        "けして",
+        "消して"
+      ],
+      "hints": [
+        "To link two actions in order (A, then B), put verb A in the て-form.",
+        "う-verbs ending in す → して.",
+        "{消|け}す ends in す: {消|け} + して.",
+        "け＿＿"
+      ],
+      "user_answer": "けして",
+      "hints_used": 0
+    },
+    {
+      "id": "q6",
+      "question": "{海|うみ}で[X]、ジュースを{飲|の}みました。",
+      "translation": "I *swam* in the sea and then drank juice.",
+      "instruction": "X = {泳|およ}ぐ (oyogu) → て-form (\"…and then\")",
+      "answer_format": "hiragana",
+      "reference_answers": [
+        "およいで",
+        "泳いで"
+      ],
+      "hints": [
+        "To link two actions in order (A, then B), put verb A in the て-form.",
+        "う-verbs ending in ぐ → いで (with で, not て).",
+        "{泳|およ}ぐ ends in ぐ: {泳|およ} + いで.",
+        "およ＿＿"
+      ],
+      "user_answer": "およいで",
+      "hints_used": 0
+    },
+    {
+      "id": "q7",
+      "question": "{宿題|しゅくだい}を[X]、テレビを{見|み}ます。",
+      "translation": "I *do* my homework and then watch TV.",
+      "instruction": "X = する (suru) → て-form (\"…and then\")",
+      "answer_format": "hiragana",
+      "reference_answers": [
+        "して"
+      ],
+      "hints": [
+        "To link two actions in order (A, then B), put verb A in the て-form.",
+        "する is irregular: it doesn't follow the う-verb or る-verb rules.",
+        "する → し + て.",
+        "し＿"
+      ],
+      "user_answer": "して",
+      "hints_used": 0
+    },
+    {
+      "id": "q8",
+      "question": "{友|とも}だちがうちに[X]、いっしょにゲームをしました。",
+      "translation": "My friend *came* to my house and we played games together.",
+      "instruction": "X = {来|く}る (kuru) → て-form (\"…and then\")",
+      "answer_format": "hiragana",
+      "reference_answers": [
+        "きて",
+        "来て"
+      ],
+      "hints": [
+        "To link two actions in order (A, then B), put verb A in the て-form.",
+        "くる is irregular: its first sound changes.",
+        "くる → き + て.",
+        "き＿"
+      ],
+      "user_answer": "きて",
+      "hints_used": 0
+    },
+    {
+      "id": "q9",
+      "question": "{日曜日|にちようび}にデパートへ[X]、{服|ふく}を{買|か}いました。",
+      "translation": "On Sunday I *went* to the department store and bought clothes.",
+      "instruction": "X = {行|い}く (iku) → て-form (\"…and then\")",
+      "answer_format": "hiragana",
+      "reference_answers": [
+        "いって",
+        "行って"
+      ],
+      "hints": [
+        "To link two actions in order (A, then B), put verb A in the て-form.",
+        "Verbs ending in く normally become いて, but {行|い}く is the one exception.",
+        "{行|い}く → {行|い} + って (small っ).",
+        "い＿＿"
+      ],
+      "user_answer": "いきて",
+      "hints_used": 0
+    },
+    {
+      "id": "q10",
+      "question": "うちに[X]、{晩|ばん}ごはんを{作|つく}りました。",
+      "translation": "I *got home* and then made dinner.",
+      "instruction": "X = {帰|かえ}る (kaeru) → て-form (\"…and then\")",
+      "answer_format": "hiragana",
+      "reference_answers": [
+        "かえって",
+        "帰って"
+      ],
+      "hints": [
+        "To link two actions in order (A, then B), put verb A in the て-form. First decide: る-verb or う-verb?",
+        "Some verbs that end in る are actually う-verbs, and those become って.",
+        "{帰|かえ}る looks like a る-verb, but it is an う-verb.",
+        "かえ＿＿"
+      ],
+      "user_answer": "かえって",
+      "hints_used": 0
+    }
+  ]
+}

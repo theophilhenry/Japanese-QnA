@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "kind": "assessment",
+  "set_name": "sample-n5-polite-past",
+  "title": "N5 · Polite past & negative (～ました / ～ませんでした)",
+  "assessed_at": "2026-12-13T08:55:00Z",
+  "assessed_by": "Claude",
+  "score": { "points": 14, "max_points": 16 },
+  "summary": "Good set: particles, です → でした, ～ます and katakana are solid. Both lost points come from the same slip. You got the past tense right but dropped the polite ending (たべた, むずかしかった). Q1 also needed all 4 hints, so polite past with ～ました deserves another round.",
+  "focus_next": [
+    "Polite past: ～ました (る-verbs and う-verbs)",
+    "い-adjective polite past: ～かったです",
+    "Polite negative past: ～ませんでした"
+  ],
+  "results": [
+    {
+      "id": "q1",
+      "question": "{昨日|きのう}は{寿司|すし}を[X]。",
+      "user_answer": "tabeta",
+      "verdict": "partial",
+      "model_answer": "{食|た}べました",
+      "also_accepted": [],
+      "explanation": "You typed it in romaji, and tabeta = たべた is the casual past. The question asks for polite past, which needs ～ました: {食|た}べる → {食|た}べます → {食|た}べました.",
+      "tip": "Quick check: polite past always ends in ました. If the word doesn't end in ました, it isn't polite yet. Also switch the keyboard to hiragana before you type."
+    },
+    {
+      "id": "q2",
+      "question": "{大阪|おおさか}[X]ようこそ。",
+      "user_answer": "に",
+      "verdict": "correct",
+      "model_answer": "へ",
+      "also_accepted": ["に"],
+      "explanation": "に works perfectly: {大阪|おおさか}にようこそ is very common. へ stresses the direction ('toward'), and に marks the arrival point.",
+      "tip": "The particle へ is written with he but read 'e', just like the particle は is read 'wa'."
+    },
+    {
+      "id": "q3",
+      "question": "{私|わたし}は{毎朝|まいあさ}コーヒーを[X]。",
+      "user_answer": "のみます",
+      "verdict": "correct",
+      "model_answer": "{飲|の}みます",
+      "also_accepted": [],
+      "explanation": "{飲|の}む is an う-verb: the last sound む moves to the い-row (み), then you add ます. {飲|の}む → {飲|の}みます.",
+      "tip": "う-verbs shift to the い-row before ます: のむ → のみます, いく → いきます, かう → かいます."
+    },
+    {
+      "id": "q4",
+      "question": "{昨日|きのう}は{雨|あめ}[X]。",
+      "user_answer": "でした",
+      "verdict": "correct",
+      "model_answer": "でした",
+      "also_accepted": [],
+      "explanation": "{雨|あめ} is a noun, so the past goes onto です itself: です → でした.",
+      "tip": "Noun + です: the tense goes on です (あめでした). い-adjective: the tense goes on the adjective (むずかしかったです, see Q6)."
+    },
+    {
+      "id": "q5",
+      "question": "{昨日|きのう}は{学校|がっこう}へ[X]。",
+      "user_answer": "いかなかったです",
+      "verdict": "acceptable",
+      "model_answer": "{行|い}きませんでした",
+      "also_accepted": ["いかなかったです"],
+      "explanation": "Your conjugation is right: {行|い}かない → {行|い}かなかった + です is polite, negative and past, and people say it all the time. The standard form, which is a bit more formal and is what this set practises, is ～ませんでした: {行|い}きます → {行|い}きません → {行|い}きませんでした.",
+      "tip": "ませんでした = ません (not) + でした (past). Make it negative first, then add the past."
+    },
+    {
+      "id": "q6",
+      "question": "{先週|せんしゅう}の{試験|しけん}は[X]。",
+      "user_answer": "むずかしかった",
+      "verdict": "partial",
+      "model_answer": "{難|むずか}しかったです",
+      "also_accepted": [],
+      "explanation": "You got the hard part right: い → かった, and you avoided the common trap むずかしいでした. But むずかしかった on its own is the casual past. To make it polite, add です: むずかしかった + です.",
+      "tip": "い-adjective polite past = ～かった + です. Think of です as a polite sticker on the end: it never changes, but you can't leave it off."
+    },
+    {
+      "id": "q7",
+      "question": "{週末|しゅうまつ}に[X]をしました。",
+      "user_answer": "テニス",
+      "verdict": "correct",
+      "model_answer": "テニス",
+      "also_accepted": [],
+      "explanation": "Loanwords are written in katakana: tennis → テニス.",
+      "tip": "Many sports use ～をします: テニスをします, サッカーをします."
+    },
+    {
+      "id": "q8",
+      "question": "\"I will go to Tokyo tomorrow.\" を{日本語|にほんご}で{書|か}いてください。",
+      "user_answer": "あしたはとうきょうにいきます",
+      "verdict": "acceptable",
+      "model_answer": "{明日|あした}{東京|とうきょう}へ{行|い}きます",
+      "also_accepted": ["{明日|あした}は{東京|とうきょう}に{行|い}きます", "{明日|あした}{東京|とうきょう}に{行|い}きます"],
+      "explanation": "This is natural and polite. Adding は after {明日|あした} makes 'tomorrow' the topic ('As for tomorrow, I'm going to Tokyo'), which is very common. に for the destination is fine too.",
+      "tip": "Polite non-past ～ます also covers the future: {行|い}きます = 'go' or 'will go'."
+    }
+  ]
+}

@@ -1,0 +1,165 @@
+{
+  "schema_version": 1,
+  "kind": "answers",
+  "set_name": "sample-n5-polite-past",
+  "question_file": "questions/sample-n5-polite-past.json",
+  "title": "N5 · Polite past & negative (～ました / ～ませんでした)",
+  "level": "N5",
+  "submitted_at": "2026-12-13T08:50:17.790Z",
+  "total": 8,
+  "answered": 8,
+  "answers": [
+    {
+      "id": "q1",
+      "question": "{昨日|きのう}は{寿司|すし}を[X]。",
+      "translation": "Yesterday I *ate* sushi.",
+      "instruction": "X = {食|た}べる (taberu) → polite, past",
+      "answer_format": "hiragana",
+      "reference_answers": [
+        "たべました",
+        "食べました"
+      ],
+      "hints": [
+        "Polite verbs end in ～ます.",
+        "The past of ～ます is ～ました.",
+        "{食|た}べる is a る-verb (ichidan): drop る, then add ました.",
+        "た・べ・ま・し・___"
+      ],
+      "user_answer": "tabeta",
+      "hints_used": 4
+    },
+    {
+      "id": "q2",
+      "question": "{大阪|おおさか}[X]ようこそ。",
+      "translation": "Welcome *to* Osaka.",
+      "instruction": "X = particle",
+      "answer_format": "hiragana",
+      "reference_answers": [
+        "へ",
+        "に"
+      ],
+      "hints": [
+        "This particle shows direction / destination.",
+        "It looks like the hiragana for \"he\".",
+        "When used as a particle it is read \"e\".",
+        "へ"
+      ],
+      "user_answer": "に",
+      "hints_used": 0
+    },
+    {
+      "id": "q3",
+      "question": "{私|わたし}は{毎朝|まいあさ}コーヒーを[X]。",
+      "translation": "I *drink* coffee every morning.",
+      "instruction": "X = {飲|の}む (nomu) → polite, non-past",
+      "answer_format": "hiragana",
+      "reference_answers": [
+        "のみます",
+        "飲みます"
+      ],
+      "hints": [
+        "Habits use the present (non-past) tense.",
+        "Polite non-past ends in ～ます.",
+        "{飲|の}む is an う-verb (godan): change the last む to み, then add ます.",
+        "の・み・___"
+      ],
+      "user_answer": "のみます",
+      "hints_used": 0
+    },
+    {
+      "id": "q4",
+      "question": "{昨日|きのう}は{雨|あめ}[X]。",
+      "translation": "It *was* rainy yesterday.",
+      "instruction": "X = です → past",
+      "answer_format": "hiragana",
+      "reference_answers": [
+        "でした"
+      ],
+      "hints": [
+        "{雨|あめ} is a noun.",
+        "Noun + です becomes past by changing です itself.",
+        "です → で＿＿",
+        "でし＿"
+      ],
+      "user_answer": "でした",
+      "hints_used": 0
+    },
+    {
+      "id": "q5",
+      "question": "{昨日|きのう}は{学校|がっこう}へ[X]。",
+      "translation": "I *didn't go* to school yesterday.",
+      "instruction": "X = {行|い}く (iku) → polite, negative, past",
+      "answer_format": "hiragana",
+      "reference_answers": [
+        "いきませんでした",
+        "行きませんでした"
+      ],
+      "hints": [
+        "Start from the polite form: {行|い}きます.",
+        "Polite negative is ～ません.",
+        "Polite negative past = ～ません + でした.",
+        "いきません＿＿＿"
+      ],
+      "user_answer": "いかなかったです",
+      "hints_used": 0
+    },
+    {
+      "id": "q6",
+      "question": "{先週|せんしゅう}の{試験|しけん}は[X]。",
+      "translation": "Last week's exam *was difficult*.",
+      "instruction": "X = {難|むずか}しい (muzukashii, い-adjective) → polite, past",
+      "answer_format": "hiragana",
+      "reference_answers": [
+        "むずかしかったです",
+        "難しかったです"
+      ],
+      "hints": [
+        "い-adjectives change their own ending for the past, not です.",
+        "Replace the final い with かった.",
+        "Then add です to make it polite.",
+        "むずかし＿＿＿です"
+      ],
+      "user_answer": "むずかしかった",
+      "hints_used": 0
+    },
+    {
+      "id": "q7",
+      "question": "{週末|しゅうまつ}に[X]をしました。",
+      "translation": "I played *tennis* on the weekend.",
+      "instruction": "X = tennis (loanword)",
+      "answer_format": "katakana",
+      "reference_answers": [
+        "テニス"
+      ],
+      "hints": [
+        "Loanwords are written in katakana.",
+        "It has 3 katakana.",
+        "テ＿＿",
+        "テニ＿"
+      ],
+      "user_answer": "テニス",
+      "hints_used": 0
+    },
+    {
+      "id": "q8",
+      "question": "\"I will go to Tokyo tomorrow.\" を{日本語|にほんご}で{書|か}いてください。",
+      "translation": "Write \"I will go to Tokyo tomorrow.\" in Japanese.",
+      "instruction": "Whole sentence. Polite form. {明日|あした} = tomorrow, {東京|とうきょう} = Tokyo",
+      "answer_format": "hiragana",
+      "reference_answers": [
+        "あしたとうきょうへいきます",
+        "あしたとうきょうにいきます",
+        "明日東京へ行きます",
+        "明日東京に行きます"
+      ],
+      "hints": [
+        "Pattern: [time] + [place] + particle + verb.",
+        "Use へ or に for the destination.",
+        "{行|い}く → polite non-past (future is the same form).",
+        "あした とうきょう＿ いきます"
+      ],
+      "user_answer": "あしたはとうきょうにいきます",
+      "hints_used": 0
+    }
+  ]
+}
